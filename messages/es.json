@@ -1,6 +1,8 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "site_title": "Espangul — español, escrito en 한글",
+  "site_description": "Una ortografía fonémica experimental para escribir la pronunciación del español con Hangul moderno.",
+  "nav_main": "Navegación principal",
   "skip_content": "Saltar al contenido",
   "nav_converter": "Convertidor",
   "nav_playground": "Análisis",
@@ -107,5 +109,10 @@
   "status_inactive": "inactivo",
   "status_active": "activo",
   "action_previous": "Anterior",
-  "action_next": "Siguiente"
+  "action_next": "Siguiente",
+  "warning_case_loss": "Hangul no conserva mayúsculas; esa información no se puede recuperar.",
+  "warning_falling": "Este encuentro vocálico puede ser diptongo decreciente o hiato; v0.1 conserva bloques separados.",
+  "warning_hiatus": "La vocal débil acentuada rompe el diptongo creciente.",
+  "warning_collision": "Dos o más fonemas comparten signo; la lectura inversa elige el primer valor canónico.",
+  "warning_unsupported": "Este carácter no tiene regla v0.1 y se conserva sin cambios."
 }

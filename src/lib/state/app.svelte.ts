@@ -26,6 +26,9 @@ class AppState {
       this.config = cloneConfig(DEFAULT_ORTHOGRAPHY);
     }
     this.applyTheme();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (this.theme === 'system') this.applyTheme();
+    });
   }
 
   private saveConfig() {

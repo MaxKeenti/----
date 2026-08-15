@@ -1,16 +1,19 @@
 <script lang="ts">
   import { Check, Copy, RotateCcw, Trash2 } from '@lucide/svelte';
+  import { untrack } from 'svelte';
   import * as m from '$lib/paraglide/messages.js';
   import { espangulToSpanish, spanishToEspangul } from '$lib/espangul';
   import type { ConversionWarning } from '$lib/espangul';
   import { appState } from '$lib/state/app.svelte';
+  import { warningMessage } from '$lib/i18n/warnings';
 
   let { initial = 'Hola, español. Mañana quiero aprender.', showExamples = true }: { initial?: string; showExamples?: boolean } = $props();
   let active = $state<'spanish' | 'espangul'>('spanish');
-  let spanish = $state(initial);
+  let spanish = $state(untrack(() => initial));
   let espangul = $state('');
   let warnings = $state<ConversionWarning[]>([]);
   let toast = $state(false);
+  let visibleWarnings = $derived([...new Map(warnings.map((warning) => [warning.code, warning])).values()]);
   const examples = ['Hola', 'español', 'México', 'mañana', 'quiero aprender', 'pero', 'perro', 'pelo'];
 
   function updateFromSpanish() {
@@ -68,7 +71,7 @@
         <span>{active === 'espangul' ? m.converter_reverse() : m.converter_spanish()}</span>
         {#if active === 'spanish'}<span class="direction-tag">A</span>{/if}
       </label>
-      <textarea id="spanish-editor" class="editor" bind:value={spanish} placeholder={m.converter_spanish_placeholder()} oninput={updateFromSpanish} spellcheck="true"></textarea>
+      <textarea id="spanish-editor" aria-label={active === 'espangul' ? m.converter_reverse() : m.converter_spanish()} class="editor" bind:value={spanish} placeholder={m.converter_spanish_placeholder()} oninput={updateFromSpanish} spellcheck="true"></textarea>
       <p class="editor-help">{active === 'espangul' ? m.converter_reverse_note() : m.converter_input_help()}</p>
     </div>
     <div class:output-active={active === 'spanish'} class="editor-pane">
@@ -76,14 +79,14 @@
         <span>{m.converter_espangul()}</span>
         {#if active === 'espangul'}<span class="direction-tag">한</span>{/if}
       </label>
-      <textarea id="espangul-editor" class="editor espangul" bind:value={espangul} placeholder={m.converter_espangul_placeholder()} oninput={updateFromEspangul} spellcheck="false"></textarea>
+      <textarea id="espangul-editor" aria-label={m.converter_espangul()} class="editor espangul" bind:value={espangul} placeholder={m.converter_espangul_placeholder()} oninput={updateFromEspangul} spellcheck="false"></textarea>
       <p class="editor-help">{active === 'spanish' ? m.converter_reverse_note() : m.converter_input_help()}</p>
     </div>
   </div>
-  {#if warnings.length}
+  {#if visibleWarnings.length}
     <div class="warning-list" aria-live="polite">
-      {#each warnings.slice(0, 3) as warning}
-        <div class="warning-item"><span aria-hidden="true">△</span><span><strong>{warning.rule}</strong> — {warning.message}</span></div>
+      {#each visibleWarnings.slice(0, 3) as warning}
+        <div class="warning-item"><span aria-hidden="true">△</span><span><strong>{warning.rule}</strong> — {warningMessage(warning)}</span></div>
       {/each}
     </div>
   {/if}

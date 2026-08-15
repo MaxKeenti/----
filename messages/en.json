@@ -1,6 +1,8 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
   "site_title": "Espangul — Spanish, written in 한글",
+  "site_description": "An experimental phonemic orthography for writing Spanish pronunciation with modern Hangul.",
+  "nav_main": "Main navigation",
   "skip_content": "Skip to content",
   "nav_converter": "Converter",
   "nav_playground": "Analysis",
@@ -107,5 +109,10 @@
   "status_inactive": "inactive",
   "status_active": "active",
   "action_previous": "Previous",
-  "action_next": "Next"
+  "action_next": "Next",
+  "warning_case_loss": "Hangul does not retain uppercase; that information cannot be recovered.",
+  "warning_falling": "This vowel sequence may be a falling diphthong or hiatus; v0.1 keeps separate blocks.",
+  "warning_hiatus": "The accented weak vowel breaks the rising diphthong.",
+  "warning_collision": "Two or more phonemes share a sign; reverse reading chooses the first canonical value.",
+  "warning_unsupported": "This character has no v0.1 rule and is preserved unchanged."
 }

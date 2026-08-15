@@ -23,6 +23,12 @@ describe('v0.1 inventory and Hangul composition', () => {
       'ㅍ', 'ㅂ', 'ㅌ', 'ㄷ', 'ㅋ', 'ㄱ', 'ㅃ', 'ㅅ', 'ㅎ', 'ㅊ', 'ㅁ', 'ㄴ', 'ㄸ', 'ㄹ',
       'ㅈ', 'ㅉ', 'ㄲ', 'ㅆ'
     ]);
+    for (const phoneme of vowelOrder) {
+      expect(composeHangul({ onset: 'ㅇ', vowel: DEFAULT_ORTHOGRAPHY.vowels[phoneme] })).toBeDefined();
+    }
+    for (const phoneme of consonantOrder) {
+      expect(composeHangul({ onset: DEFAULT_ORTHOGRAPHY.consonants[phoneme], vowel: 'ㅏ' })).toBeDefined();
+    }
   });
 
   it('composes and decomposes modern L/V/T blocks', () => {
@@ -131,6 +137,10 @@ describe('reverse canonical reading', () => {
   it('removes zero onsets and structural eu while retaining consonants', () => {
     expect(toSpanish('오')).toBe('o');
     expect(toSpanish('프라')).toBe('pla');
+  });
+
+  it('restores acute accents that make weak-vowel hiatus readable', () => {
+    expect(toSpanish('디아 푸아')).toBe('día púa');
   });
 });
 

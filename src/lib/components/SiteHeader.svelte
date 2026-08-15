@@ -24,7 +24,7 @@
 <header class="site-header">
   <div class="shell header-row">
     <a class="wordmark" href="/" aria-label="Espangul">ESPANGUL</a>
-    <nav class="desktop-nav" aria-label="Principal">
+    <nav class="desktop-nav" aria-label={m.nav_main()}>
       {#each links as link}
         <a class="nav-link" href={link.href} aria-current={current(link.href) ? 'page' : undefined}>{link.label}</a>
       {/each}
@@ -51,7 +51,7 @@
     </div>
   </div>
   {#if open}
-    <nav class="mobile-nav" aria-label="Principal">
+    <nav class="mobile-nav" aria-label={m.nav_main()}>
       {#each links as link}
         <a class="nav-link" href={link.href} aria-current={current(link.href) ? 'page' : undefined} onclick={() => open = false}>{link.label}<span aria-hidden="true">↗</span></a>
       {/each}

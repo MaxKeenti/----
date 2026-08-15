@@ -105,7 +105,7 @@ export function spanishToEspangul(text: string, config: OrthographyConfig): Conv
   return analyzeSpanish(text, config);
 }
 
-type ReverseToken = { phoneme: Phoneme; stressed?: boolean };
+type ReverseToken = { phoneme: Phoneme; stressed?: boolean; blockIndex: number };
 
 function reverseLookup(config: OrthographyConfig) {
   const consonants = new Map<string, ConsonantPhoneme>();
@@ -135,6 +135,7 @@ function reverseWord(word: string, config: OrthographyConfig): string {
   const lookup = reverseLookup(config);
   const tokens: ReverseToken[] = [];
   let pendingStress = false;
+  let blockIndex = 0;
 
   for (const character of Array.from(word.normalize('NFC'))) {
     if (character === "'") {
@@ -144,18 +145,32 @@ function reverseWord(word: string, config: OrthographyConfig): string {
     const block = decomposeHangul(character)[0];
     if (!block) continue;
     const onset = block.onset === 'ㅇ' ? undefined : lookup.consonants.get(block.onset);
-    if (onset) tokens.push({ phoneme: onset });
+    if (onset) tokens.push({ phoneme: onset, blockIndex });
     if (block.vowel !== 'ㅡ') {
       const vowel = lookup.vowels.get(block.vowel);
       if (vowel) {
-        tokens.push({ phoneme: vowel, ...(pendingStress ? { stressed: true } : {}) });
+        tokens.push({ phoneme: vowel, blockIndex, ...(pendingStress ? { stressed: true } : {}) });
         pendingStress = false;
       }
     }
     if (block.coda) {
       const coda = lookup.consonants.get(block.coda);
-      if (coda) tokens.push({ phoneme: coda });
+      if (coda) tokens.push({ phoneme: coda, blockIndex });
     }
+    blockIndex += 1;
+  }
+
+  // Separate weak+strong vowel blocks come from an accented weak-vowel
+  // hiatus in the forward pipeline. Restore the acute in the reading.
+  for (let index = 0; index < tokens.length - 1; index += 1) {
+    const current = tokens[index];
+    const next = tokens[index + 1];
+    if (
+      (current.phoneme === 'i' || current.phoneme === 'u') &&
+      ['a', 'e', 'o'].includes(next.phoneme) &&
+      current.blockIndex !== next.blockIndex &&
+      !current.stressed
+    ) current.stressed = true;
   }
 
   return tokens.map((item, index) => {

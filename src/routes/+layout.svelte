@@ -7,7 +7,14 @@
 
 <svelte:head>
   <title>{m.site_title()}</title>
-  <meta name="description" content="Espangul: una ortografía fonémica experimental para escribir español con Hangul moderno." />
+  <meta name="description" content={m.site_description()} />
+  <meta property="og:title" content={m.site_title()} />
+  <meta property="og:description" content={m.site_description()} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <SiteHeader />
